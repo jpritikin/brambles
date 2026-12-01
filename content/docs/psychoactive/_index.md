@@ -109,7 +109,7 @@ I have first-hand experience with
 *   Piper methysticum a.k.a. [kava](https://www.kavacoalition.org/blog/introduction-to-kavalactones-part-1) ([kavain, dihydrokavain](https://www.kavacoalition.org/blog/introduction-to-kavalactones-part-2), [methysticin, dihydromethysticin](https://www.kavacoalition.org/blog/introduction-to-kavalactones-part-3), [yangonin, and desmethoxyyangonin](https://www.kavacoalition.org/blog/introduction-to-kavalactones-part-4)). <span class="psych-scale" data-pattern="🚂3️⃣🤍🍃"></span>
 *   [Muscimol](https://en.wikipedia.org/wiki/Muscimol) (Amanita muscaria extract) 🍄
 *   Psilomethoxin ([orally active 5-methoxy-N,N-dimethyltryptamine](https://www.youtube.com/watch?v=SeROOGFnwek)) 🐸
-*   Psilocybin <span class="psych-scale" data-pattern="🏄2️⃣🤍🍃"></span>
+*   Psilocybin / [4-HO-MiPT]({{< relref "4-ho-mipt" >}}) <span class="psych-scale" data-pattern="🏄2️⃣🤍🍃"></span>
 *   [Salvia divinorum]({{< relref "salvia" >}})
 *   Mescaline 🌵 (also see [Stahl Shrine]({{< relref "stahl shrine" >}}))
 *   5-MAPB (5-(2-methylaminopropyl)benzofuran), 80mg single occasion <span class="psych-scale" data-pattern="🚂3️⃣❤️🌧️"></span>
