@@ -143,3 +143,5 @@ The 6g and 3g doses should have cleared at the same rate. They didn't. Maybe the
 "Anyway," Hamilton said. "Enough about that. We're square now: the 5-MeO story."
 
 Click. The phone went dead.
+
+*Sequel: [A Hundred Seeds](/posts/kykeon-hundred-seeds/).*
