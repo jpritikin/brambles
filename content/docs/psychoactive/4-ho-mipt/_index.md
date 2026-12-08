@@ -11,4 +11,4 @@ bookHidden: true
 
 This is a single case report and should be weighted accordingly.
 
-I tried 12mg of 4-HO-MiPT and it seemed as awesome as psilocybin. I look forward to further experimentation.
+I tried 21mg of 4-HO-MiPT and it seemed as awesome as psilocybin. I look forward to further experimentation.
