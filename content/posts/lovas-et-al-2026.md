@@ -138,4 +138,4 @@ As we see in this example, parts can be completely unaware of the present, in wh
 
 ## Help amplify my voice
 
-**Like** this book review at [Goodreads](https://www.goodreads.com/review/show/8961964208) [Amazon](https://www.amazon.com/review/R2WWPAQDP1KGNR/ref=pe_123899240_1043597390_SRTC_02_04_BT_99_cm_rv_eml_rv0_rv) [StoryGraph](https://app.thestorygraph.com/book_reviews/bf223e94-0907-4090-aabc-849011678a30) [LibraryThing](https://www.librarything.com/work/37258576/reviews/323644597)
+**Like** this book review at [Goodreads](https://www.goodreads.com/review/show/8955268811) [Amazon](https://www.amazon.com/portal/customer-reviews/srp/-/RRSXIUF5HZ9LA/ref=cm_cr_arp_d_rvw_ttl?ie=UTF8) [StoryGraph](https://app.thestorygraph.com/book_reviews/bf223e94-0907-4090-aabc-849011678a30) [LibraryThing](https://www.librarything.com/work/37258576/reviews/323644597)
