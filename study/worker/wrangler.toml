@@ -1,0 +1,13 @@
+name = "study"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+routes = [{ pattern = "study.joshuapritikin.com", custom_domain = true }]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "study"
+database_id = "c9954415-aa64-450d-8b7b-e2a319368052"
+
+[vars]
+TURNSTILE_SITE_KEY = "0x4AAAAAAGqBJX96dSgP41-C"

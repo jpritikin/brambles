@@ -1,0 +1,15 @@
+{
+  "name": "study-worker",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "gen:schema": "node ../schema/gen-migration.mjs",
+    "migrate:local": "wrangler d1 migrations apply study --local",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.0.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^4.0.0"
+  }
+}

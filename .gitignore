@@ -3,3 +3,14 @@
 /.hugo_build.lock
 /static/js
 /node_modules
+
+# Study data must never be committed
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+!/study/worker/migrations/*.sql
+.dev.vars
+.wrangler
+/study-snapshots
+__pycache__/

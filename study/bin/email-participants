@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+import argparse
+import html
+import json
+import smtplib
+import subprocess
+import sys
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+from pathlib import Path
+
+WORKER_DIR = Path(__file__).resolve().parent.parent / "worker"
+BASE_URL = "https://study.joshuapritikin.com"
+SUBJECT = "psilomethoxin psilocybin comparison study"
+SURVEYS = {"soundbath/1": "post-session survey", "soundbath/2": "post-session survey", "final": "final questionnaire"}
+TEST_TOKEN = "0" * 64
+CONFIG_PATH = Path.home() / ".config" / "psilo-study" / "email"
+
+
+def load_config():
+    if not CONFIG_PATH.exists():
+        return {}
+    if CONFIG_PATH.stat().st_mode & 0o077:
+        sys.exit(f"{CONFIG_PATH} must not be accessible by others: chmod 600 {CONFIG_PATH}")
+    pairs = (line.split("=", 1) for line in CONFIG_PATH.read_text().splitlines()
+             if "=" in line and not line.lstrip().startswith("#"))
+    return {key.strip(): value.strip().strip("\"'") for key, value in pairs}
+
+
+def d1(sql, target):
+    out = subprocess.run(
+        ["npx", "wrangler", "d1", "execute", "study", target, "--json", "--command", sql],
+        cwd=WORKER_DIR, check=True, capture_output=True, text=True).stdout
+    return json.loads(out)[0]["results"]
+
+
+def pending(cohort, kind, target):
+    return d1(
+        "SELECT p.id, p.token, i.first_name, i.email FROM participants p "
+        "JOIN identities i ON i.participant_id = p.id "
+        f"WHERE p.cohort = {int(cohort)} AND NOT EXISTS "
+        f"(SELECT 1 FROM invitations v WHERE v.participant_id = p.id AND v.kind = '{kind}')", target)
+
+
+def record_sent(participant_id, kind, target):
+    d1(f"INSERT OR IGNORE INTO invitations (participant_id, kind) VALUES ({int(participant_id)}, '{kind}')", target)
+
+
+def make_email(sender, to_addr, first, kind, token):
+    url = f"{BASE_URL}/p/{token}/{kind}"
+    survey = SURVEYS[kind]
+    name = html.escape(first)
+
+    text_body = f"""\
+Hi {first},
+
+Please complete the {survey} for the psilomethoxin/psilocybin comparison study:
+
+{url}
+
+This link is personal to you. Please do not share it.
+
+Thank you,
+Joshua N Pritikin
+"""
+
+    html_body = f"""\
+<!DOCTYPE html>
+<html>
+<body style="font-family:system-ui,sans-serif;font-size:16px;color:#000;margin:0;padding:20px">
+<p>Hi {name},</p>
+<p>Please complete the {survey} for the psilomethoxin/psilocybin comparison study:</p>
+<p style="margin:24px 0">
+  <a href="{url}"
+     style="background:#0445AF;color:#fff;padding:12px 24px;border-radius:4px;text-decoration:none;font-weight:bold">
+    Take the survey
+  </a>
+</p>
+<p>Or copy this link into your browser:<br>
+<a href="{url}">{url}</a></p>
+<p>This link is personal to you. Please do not share it.</p>
+<p>Thank you,<br>Joshua N Pritikin</p>
+</body>
+</html>
+"""
+
+    msg = MIMEMultipart("alternative")
+    msg["Subject"] = SUBJECT
+    msg["From"] = sender
+    msg["To"] = to_addr
+    msg["Bcc"] = sender
+    msg.attach(MIMEText(text_body, "plain"))
+    msg.attach(MIMEText(html_body, "html"))
+    return msg
+
+
+def send_email(args, msg):
+    with smtplib.SMTP(args.smtp_host, args.smtp_port) as server:
+        server.ehlo()
+        server.starttls()
+        server.login(args.smtp_user, args.smtp_password)
+        server.send_message(msg)
+
+
+def main():
+    config = load_config()
+    parser = argparse.ArgumentParser(description="Send personal survey links to the participants of a cohort.")
+    parser.add_argument("cohort", type=int)
+    parser.add_argument("kind", choices=SURVEYS)
+    parser.add_argument("--local", action="store_true", help="use the local D1 database instead of the remote one")
+    parser.add_argument("--smtp-host", default="smtp.fastmail.com")
+    parser.add_argument("--smtp-port", type=int, default=587)
+    parser.add_argument("--smtp-user", default=config.get("SMTP_USER"))
+    parser.add_argument("--smtp-password", default=config.get("SMTP_PASSWORD"))
+    parser.add_argument("--from", dest="sender", default=config.get("FROM"))
+    parser.add_argument("--test", metavar="EMAIL", help="send one sample email (with a non-working link) to this address")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+
+    if not args.dry_run and not (args.smtp_user and args.smtp_password and args.sender):
+        parser.error(f"set SMTP_USER, SMTP_PASSWORD and FROM in {CONFIG_PATH}")
+    target = "--local" if args.local else "--remote"
+
+    if args.test:
+        msg = make_email(args.sender or "sender", args.test, "Test", args.kind, TEST_TOKEN)
+        if args.dry_run:
+            print(f"[dry-run] Would send test email to {args.test}")
+        else:
+            send_email(args, msg)
+            print(f"Test email sent to {args.test}")
+        return
+
+    rows = pending(args.cohort, args.kind, target)
+    for row in rows:
+        label = f"{row['first_name']} <{row['email']}>"
+        if args.dry_run:
+            print(f"[dry-run] Would send {args.kind} email to {label}")
+            continue
+        send_email(args, make_email(args.sender, row["email"], row["first_name"], args.kind, row["token"]))
+        record_sent(row["id"], args.kind, target)
+        print(f"Sent to {label}")
+    print(f"\n{len(rows)} {'would be ' if args.dry_run else ''}sent; the rest were already sent.")
+
+
+if __name__ == "__main__":
+    main()

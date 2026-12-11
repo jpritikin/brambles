@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+
+dir=${STUDY_SNAPSHOT_DIR:-$HOME/study-snapshots}
+target=${STUDY_D1_TARGET:---remote}
+stamp=$(date -u +%Y%m%dT%H%M%SZ)
+
+umask 077
+mkdir -p "$dir"
+cd "$(dirname "$0")/../worker"
+
+npx wrangler d1 export study "$target" --output="$dir/$stamp.sql" >&2
+sqlite3 "$dir/$stamp.sqlite" < "$dir/$stamp.sql"
+ln -sfn "$dir/$stamp.sqlite" "$dir/latest.sqlite"
+echo "$dir/$stamp.sqlite"

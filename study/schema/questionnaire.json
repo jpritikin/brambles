@@ -1,0 +1,405 @@
+{
+  "substances": [
+    "psi",
+    "pm"
+  ],
+  "questionnaires": {
+    "intake": {
+      "items": [
+        {
+          "name": "openToPm",
+          "label": "This is **not** a micro-dose study. Are you open to taking 1g psilomethoxin (approximately comparable to 1.5g psilocybin)?",
+          "type": "boolean"
+        },
+        {
+          "name": "ssri",
+          "label": "Are you on or have you recently taken an SSRI?",
+          "type": "boolean"
+        },
+        {
+          "name": "cyp2d6",
+          "label": "Are you on or have you recently taken a CYP2D6 inhibitor?",
+          "type": "boolean"
+        },
+        {
+          "name": "mao",
+          "label": "Are you on or have you recently taken a MAO inhibitor?",
+          "type": "boolean"
+        },
+        {
+          "name": "antipsychotic",
+          "label": "Any antipsychotic use?",
+          "type": "boolean"
+        },
+        {
+          "name": "benzodiazepine",
+          "label": "Are you on or have you recently taken a benzodiazepine?",
+          "type": "boolean"
+        },
+        {
+          "name": "epilepsyStroke",
+          "label": "Do you have any history of epilepsy or stroke?",
+          "type": "boolean"
+        },
+        {
+          "name": "lithium",
+          "label": "Are you on or have you recently taken lithium?",
+          "type": "boolean"
+        },
+        {
+          "name": "pregnant",
+          "label": "Are you currently pregnant?",
+          "type": "boolean"
+        },
+        {
+          "name": "otherMedications",
+          "label": "Are you on any other medications?",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "name": "birthYear",
+          "label": "In what year were you born?",
+          "type": "integer",
+          "min": 1900,
+          "max": 2010
+        },
+        {
+          "name": "education",
+          "label": "What is the highest level of school you have completed or the highest degree you have received?",
+          "type": "choice",
+          "levels": [
+            "Less than high school degree",
+            "High school degree or equivalent (e.g., GED)",
+            "Some college but no degree",
+            "Associate degree",
+            "Bachelor degree",
+            "Graduate degree"
+          ]
+        },
+        {
+          "name": "sexAtBirth",
+          "label": "Sex assigned at birth?",
+          "type": "choice",
+          "levels": [
+            "male",
+            "female",
+            "intersex"
+          ]
+        },
+        {
+          "name": "weightLb",
+          "label": "Weight (in pounds)",
+          "type": "integer",
+          "min": 50,
+          "max": 700
+        },
+        {
+          "name": "psiExperience",
+          "label": "Overall, how experienced are you with psilocybin/psilocin?",
+          "type": "choice",
+          "levels": [
+            "Beginner",
+            "Intermediate",
+            "Advanced",
+            "Teacher"
+          ]
+        },
+        {
+          "name": "psiYears",
+          "label": "Years of regular psilocybin/psilocin use?",
+          "type": "integer",
+          "min": 0,
+          "max": 80
+        },
+        {
+          "name": "psiHighestDoseG",
+          "label": "Highest dose of psilocybin experienced? (grams of fruiting body powder)",
+          "type": "number",
+          "min": 0
+        },
+        {
+          "name": "psiHighDoseG",
+          "label": "How much psilocybin do you take for a high dose trip? (grams of fruiting body powder)",
+          "type": "number",
+          "min": 0
+        },
+        {
+          "name": "doseNoNotice",
+          "label": "Dose at which you don't notice anything",
+          "type": "choice",
+          "levels": [
+            "up to 0.5g",
+            "0.5-1g",
+            "1-2g",
+            "2-3g",
+            "3-6g",
+            "more than 6g"
+          ],
+          "optional": true
+        },
+        {
+          "name": "doseBarelyFeel",
+          "label": "Dose at which you barely feel it",
+          "type": "choice",
+          "levels": [
+            "up to 0.5g",
+            "0.5-1g",
+            "1-2g",
+            "2-3g",
+            "3-6g",
+            "more than 6g"
+          ],
+          "optional": true
+        },
+        {
+          "name": "doseNoImpairment",
+          "label": "Dose at which you notice it but have no impairment",
+          "type": "choice",
+          "levels": [
+            "up to 0.5g",
+            "0.5-1g",
+            "1-2g",
+            "2-3g",
+            "3-6g",
+            "more than 6g"
+          ],
+          "optional": true
+        },
+        {
+          "name": "doseSomeImpairment",
+          "label": "Dose at which you have some impairment",
+          "type": "choice",
+          "levels": [
+            "up to 0.5g",
+            "0.5-1g",
+            "1-2g",
+            "2-3g",
+            "3-6g",
+            "more than 6g"
+          ],
+          "optional": true
+        },
+        {
+          "name": "doseTrip",
+          "label": "Dose at which you have a psychedelic trip",
+          "type": "choice",
+          "levels": [
+            "up to 0.5g",
+            "0.5-1g",
+            "1-2g",
+            "2-3g",
+            "3-6g",
+            "more than 6g"
+          ],
+          "optional": true
+        },
+        {
+          "name": "doseOhShit",
+          "label": "Dose at which you say \"Oh shit\"",
+          "type": "choice",
+          "levels": [
+            "up to 0.5g",
+            "0.5-1g",
+            "1-2g",
+            "2-3g",
+            "3-6g",
+            "more than 6g"
+          ],
+          "optional": true
+        },
+        {
+          "name": "occasionsUpTo1g",
+          "label": "Number of occasions per year that you take 0.01-1g of fruiting body powder?",
+          "type": "integer",
+          "min": 0,
+          "optional": true
+        },
+        {
+          "name": "occasions1to2g",
+          "label": "Number of occasions per year that you take 1-2g of fruiting body powder?",
+          "type": "integer",
+          "min": 0,
+          "optional": true
+        },
+        {
+          "name": "occasions2to3g",
+          "label": "Number of occasions per year that you take 2-3g of fruiting body powder?",
+          "type": "integer",
+          "min": 0,
+          "optional": true
+        },
+        {
+          "name": "occasions3to6g",
+          "label": "Number of occasions per year that you take 3-6g of fruiting body powder?",
+          "type": "integer",
+          "min": 0,
+          "optional": true
+        },
+        {
+          "name": "occasionsOver6g",
+          "label": "Number of occasions per year that you take more than 6g of fruiting body powder?",
+          "type": "integer",
+          "min": 0,
+          "optional": true
+        },
+        {
+          "name": "triedMeo",
+          "label": "Have you tried 5-MeO-DMT before? (a.k.a., yopo, toad venom, bufo)",
+          "type": "boolean"
+        }
+      ]
+    },
+    "soundbath": {
+      "perSession": 2,
+      "items": [
+        {
+          "name": "minutesToPeak",
+          "label": "Approximately how long did it take to reach the acute period (peak of subjective effects)? (minutes after ingestion)",
+          "type": "integer",
+          "min": 0,
+          "max": 720
+        },
+        {
+          "name": "boredom",
+          "label": "During the acute period, could you feel boredom?",
+          "type": "choice",
+          "levels": [
+            "No",
+            "Not sure",
+            "Yes"
+          ]
+        },
+        {
+          "name": "frustration",
+          "label": "During the acute period, could you feel frustration?",
+          "type": "choice",
+          "levels": [
+            "No",
+            "Not sure",
+            "Yes"
+          ]
+        },
+        {
+          "name": "anxiety",
+          "label": "During the acute period, could you feel anxiety?",
+          "type": "choice",
+          "levels": [
+            "No",
+            "Not sure",
+            "Yes"
+          ]
+        },
+        {
+          "name": "abort",
+          "label": "During the acute period, could you easily pop-out of the experience? (In other words, can you lessen the effects you feel by, for example, opening your eyes if they are closed, or getting up and moving around?)",
+          "type": "choice",
+          "levels": [
+            "No",
+            "Not sure",
+            "Yes"
+          ]
+        },
+        {
+          "name": "bodyAcute",
+          "label": "How did your body feel during the acute period?",
+          "type": "choice",
+          "levels": [
+            "Euphoric",
+            "Mildly euphoric",
+            "No change",
+            "Mild discomfort",
+            "Severe discomfort"
+          ]
+        },
+        {
+          "name": "bodyAfter",
+          "label": "How did your body feel after the acute period?",
+          "type": "choice",
+          "levels": [
+            "Euphoric",
+            "Mildly euphoric",
+            "No change",
+            "Mild discomfort",
+            "Severe discomfort"
+          ]
+        },
+        {
+          "name": "sleep",
+          "label": "Impact on your ability to sleep?",
+          "type": "choice",
+          "levels": [
+            "Helped",
+            "Slightly helped",
+            "No impact",
+            "Slightly hindered",
+            "Hindered"
+          ]
+        },
+        {
+          "name": "otherChanges",
+          "label": "Any change in cognitive functioning, mood, time perception or anything else?",
+          "type": "text",
+          "optional": true
+        }
+      ]
+    },
+    "final": {
+      "items": [
+        {
+          "name": "prefer",
+          "label": "Which substance do you prefer for soundbath?",
+          "type": "choice",
+          "levels": [
+            "1st much better than 2nd",
+            "1st slightly better than 2nd",
+            "both are equally good",
+            "2nd slightly better than 1st",
+            "2nd much better than 1st"
+          ]
+        },
+        {
+          "name": "stronger",
+          "label": "Did one of the substances feel stronger/more intense/higher dose than the other?",
+          "type": "choice",
+          "levels": [
+            "First",
+            "Second",
+            "Neither (equal-ish)"
+          ]
+        },
+        {
+          "name": "differentCharacter",
+          "label": "Besides any difference in intensity, did the substances have a different character?",
+          "type": "choice",
+          "levels": [
+            "No",
+            "Not sure",
+            "Yes"
+          ],
+          "optional": true
+        },
+        {
+          "name": "guessedOrder",
+          "label": "Can you guess the order of administration?",
+          "type": "choice",
+          "levels": [
+            "Psilocybin then psilomethoxin",
+            "Psilomethoxin then psilocybin"
+          ]
+        },
+        {
+          "name": "guessReason",
+          "label": "What helped you identify the substances?",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "name": "optOut",
+          "label": "Would you prefer to opt-out or exclude your data from the study? (All your data will be discarded.)",
+          "type": "boolean"
+        }
+      ]
+    }
+  }
+}

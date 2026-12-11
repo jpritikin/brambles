@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+
+target=${STUDY_D1_TARGET:---remote}
+case "${1:-}" in
+  opt-outs) sql="DELETE FROM participants WHERE id IN (SELECT participant_id FROM final WHERE optOut = 1)"
+            what="every participant who opted out, with all of their data" ;;
+  identities) sql="DELETE FROM identities"
+              what="all names, emails and phone numbers" ;;
+  *) echo "usage: purge opt-outs|identities" >&2; exit 2 ;;
+esac
+
+read -r -p "Permanently delete $what from the $target database? Type yes: " answer
+[ "$answer" = yes ] || { echo "Aborted." >&2; exit 1; }
+
+cd "$(dirname "$0")/../worker"
+npx wrangler d1 execute study "$target" --command "$sql"
+echo "Done. Also delete older snapshots in ${STUDY_SNAPSHOT_DIR:-$HOME/study-snapshots}; D1 Time Travel backups expire on their own." >&2
