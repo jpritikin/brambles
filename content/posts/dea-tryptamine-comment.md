@@ -1,6 +1,6 @@
 +++
 title = "Commenting on the DEA's Tryptamine Scheduling Proposal"
-tags = ["psychedelics", "policy"]
+tags = ["psychedelics", "politics"]
 date = "2026-09-30"
 categories = ["news"]
 menu = "main"
