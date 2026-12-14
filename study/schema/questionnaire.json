@@ -250,7 +250,7 @@
         }
       ]
     },
-    "soundbath": {
+    "session": {
       "perSession": 2,
       "items": [
         {
@@ -348,7 +348,7 @@
       "items": [
         {
           "name": "prefer",
-          "label": "Which substance do you prefer for soundbath?",
+          "label": "Which substance do you prefer for a session?",
           "type": "choice",
           "levels": [
             "1st much better than 2nd",

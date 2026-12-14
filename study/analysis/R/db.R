@@ -21,13 +21,13 @@ createStudyDb <- function(path) {
   invisible(path)
 }
 
-MIN_HOURS_BETWEEN_SOUNDBATHS <- 24
+MIN_HOURS_BETWEEN_SESSIONS <- 24
 
 loadStudy <- function(path = studyDbPath()) {
   con <- connectStudyDb(path)
   on.exit(DBI::dbDisconnect(con))
 
-  sb <- DBI::dbGetQuery(con, "SELECT * FROM soundbath_unblinded ORDER BY participant_id, session")
+  sb <- DBI::dbGetQuery(con, "SELECT * FROM session_unblinded ORDER BY participant_id, session")
   first <- DBI::dbGetQuery(con, "SELECT participant_id, first_substance FROM schedule")
   final <- DBI::dbGetQuery(con, "SELECT participant_id, guessedOrder FROM final")
 
@@ -39,14 +39,14 @@ loadStudy <- function(path = studyDbPath()) {
   sessionsPer <- table(sb$participant_id)
   completeIds <- as.integer(names(sessionsPer)[sessionsPer == 2])
   ids <- sort(intersect(correctIds, completeIds))
-  if (length(ids) == 0) stop("No participants with two soundbath surveys and a correct order guess")
+  if (length(ids) == 0) stop("No participants with two session surveys and a correct order guess")
 
   sb <- sb[sb$participant_id %in% ids, ]
   hours <- tapply(as.POSIXct(sb$submitted_at, format = "%Y-%m-%dT%H:%M:%OSZ", tz = "UTC"), sb$participant_id,
                   function(t) as.numeric(difftime(max(t), min(t), units = "hours")))
-  if (any(hours < MIN_HOURS_BETWEEN_SOUNDBATHS)) {
-    warning("Soundbath surveys less than ", MIN_HOURS_BETWEEN_SOUNDBATHS, "h apart for participants: ",
-            paste(names(hours)[hours < MIN_HOURS_BETWEEN_SOUNDBATHS], collapse = ", "))
+  if (any(hours < MIN_HOURS_BETWEEN_SESSIONS)) {
+    warning("Session surveys less than ", MIN_HOURS_BETWEEN_SESSIONS, "h apart for participants: ",
+            paste(names(hours)[hours < MIN_HOURS_BETWEEN_SESSIONS], collapse = ", "))
   }
 
   bySubstance <- function(substance) {

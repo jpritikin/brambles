@@ -19,12 +19,12 @@ While others discerned no noticeable subjective effect at all.
 **What you will do in the study**:
 
 - You will complete a demographic questionnaire.
-- You will attend a PSILO Temple soundbath and receive 1g of psilomethoxin instead of psilocybin.
-- In a set of two subsequent soundbaths, you will receive either 1g of psilomethoxin or 1.5g of psilocybin in random order. After each soundbath, you will be asked to complete a survey that will take less than 10 minutes.
+- You will attend a Waypoint Ministries session and receive 1g of psilomethoxin instead of psilocybin.
+- In a set of two subsequent sessions, you will receive either 1g of psilomethoxin or 1.5g of psilocybin in random order. After each session, you will be asked to complete a survey that will take less than 10 minutes.
 - This is **not** a micro-dose study.
 - You can discontinue this study at any time.
 
-**Time required**: The demographic questionnaire will take less than 10 minutes. You are required to attend three PSILO Temple soundbath ceremonies.
+**Time required**: The demographic questionnaire will take less than 10 minutes. You are required to attend three Waypoint Ministries sessions.
 
 **Risks**:
 

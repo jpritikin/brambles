@@ -36,7 +36,7 @@ CREATE TABLE intake (
   PRIMARY KEY (participant_id)
 );
 
-CREATE TABLE soundbath (
+CREATE TABLE session (
   participant_id INTEGER NOT NULL REFERENCES participants(id) ON DELETE CASCADE,
   session INTEGER NOT NULL CHECK (session BETWEEN 1 AND 2),
   submitted_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),

@@ -12,7 +12,7 @@ from pathlib import Path
 WORKER_DIR = Path(__file__).resolve().parent.parent / "worker"
 BASE_URL = "https://study.joshuapritikin.com"
 SUBJECT = "psilomethoxin psilocybin comparison study"
-SURVEYS = {"soundbath/1": "post-session survey", "soundbath/2": "post-session survey", "final": "final questionnaire"}
+SURVEYS = {"session/1": "post-session survey", "session/2": "post-session survey", "final": "final questionnaire"}
 TEST_TOKEN = "0" * 64
 CONFIG_PATH = Path.home() / ".config" / "psilo-study" / "email"
 

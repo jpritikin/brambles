@@ -35,7 +35,7 @@ All commands take `--local` (or `STUDY_D1_TARGET=--local`) to use the local D1 d
    R --no-save -f randomize.R --args ~/study-snapshots/latest.sqlite 1 /tmp/assign.sql
    (cd ../worker && npx wrangler d1 execute study --remote --file=/tmp/assign.sql)
    ```
-3. After each soundbath, `bin/email-participants 1 soundbath/1` (then `soundbath/2`, then `final`). `--dry-run` lists recipients without sending.
+3. After each session, `bin/email-participants 1 session/1` (then `session/2`, then `final`). `--dry-run` lists recipients without sending.
 4. Analyze (from `analysis/anal/`): `bin/purge opt-outs`, then `STUDY_DB=$(readlink -f ~/study-snapshots/latest.sqlite)` after a fresh `bin/snapshot`, then `R --no-save -f main2.R`.
 5. Within one month after data collection ends: `bin/purge identities` and delete old snapshots.
 

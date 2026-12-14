@@ -12,7 +12,7 @@ MISSING <- -42L
 
 ImportStudyItems <- function(df) {
   if (any(is.na(match(AbsItemNames, colnames(df))))) stop("Items are mising")
-  for (name in AbsItemNames) df[[name]] <- ordered(df[[name]], levels = itemLevels("soundbath", name))
+  for (name in AbsItemNames) df[[name]] <- ordered(df[[name]], levels = itemLevels("session", name))
   df
 }
 

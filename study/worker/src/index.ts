@@ -48,13 +48,13 @@ async function intake(request: Request, env: Env): Promise<Response> {
     : message("Already registered", "This email address is already registered.");
 }
 
-async function survey(request: Request, env: Env, token: string, name: "soundbath" | "final", session?: number): Promise<Response> {
+async function survey(request: Request, env: Env, token: string, name: "session" | "final", session?: number): Promise<Response> {
   const participant = await findParticipant(env.DB, token);
   if (!participant?.cohort) return message("Not found", "This link is not valid.", 404);
 
   const q = questionnaires[name];
   const action = new URL(request.url).pathname;
-  const title = name === "final" ? "Final questionnaire" : `Soundbath ${session} survey`;
+  const title = name === "final" ? "Final questionnaire" : `Session ${session} survey`;
   if (request.method === "GET") return page(title, form(action, questionFields(name, null)));
 
   const data = await request.formData();
@@ -71,11 +71,11 @@ export default {
 
     if (pathname === "/intake") return intake(request, env);
 
-    const sb = pathname.match(/^\/p\/([0-9a-f]{64})\/soundbath\/(\d+)$/);
+    const sb = pathname.match(/^\/p\/([0-9a-f]{64})\/session\/(\d+)$/);
     if (sb) {
       const session = Number(sb[2]);
-      if (session < 1 || session > questionnaires.soundbath.perSession!) return message("Not found", "", 404);
-      return survey(request, env, sb[1], "soundbath", session);
+      if (session < 1 || session > questionnaires.session.perSession!) return message("Not found", "", 404);
+      return survey(request, env, sb[1], "session", session);
     }
     const fin = pathname.match(/^\/p\/([0-9a-f]{64})\/final$/);
     if (fin) return survey(request, env, fin[1], "final");

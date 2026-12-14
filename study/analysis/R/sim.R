@@ -41,10 +41,10 @@ simulateResponses <- function(insight, InsightThreshold) {
   N <- length(insight)
   insightP <- pnorm(insight, mean = InsightThreshold)
   insightSD <- pmin(1, sqrt(1 - insightP))
-  soundbathLevels <- levelsOf("soundbath")
+  sessionLevels <- levelsOf("session")
 
   ordinalItem <- function(mu, name) {
-    lv <- soundbathLevels[[name]]
+    lv <- sessionLevels[[name]]
     breaks <- c(-Inf, qnorm(seq_len(length(lv) - 1) / length(lv)), Inf)
     as.character(cut(rnorm(N, mean = mu * insightP, sd = insightSD), breaks = breaks, labels = lv))
   }
@@ -86,7 +86,7 @@ simulateStudy <- function(path, N, InsightThreshold) {
   for (session in 1:2) {
     substance <- list(first, second)[[session]]
     items <- do.call(rbind, lapply(ids, function(i) responses[[substance[i]]][i, ]))
-    append("soundbath", data.frame(
+    append("session", data.frame(
       participant_id = ids, session = session, submitted_at = simulatedTimestamp(session),
       minutesToPeak = pmax(0L, as.integer(round(rnorm(N, 25, 4)))), items, otherChanges = NA_character_))
   }
