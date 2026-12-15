@@ -278,14 +278,6 @@ Steps:
 
 4. Pour a few tablespoons of water (or anti-nausea water) onto the lentils and mix, immediately before eating.
 
-### Status
-
-![Waiting](wait.webp)
-{.center}
-
-Guess what this gesture means.
-{.center}
-
 ## Notes
 
 [^turner2012]: Turner, E. (2012). *Communitas: The anthropology of collective joy.* Springer.
