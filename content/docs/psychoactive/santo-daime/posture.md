@@ -20,7 +20,7 @@ Why not incorporate more diverse postures? The tradition already acknowledges po
 
 I do not, however, advocate for uniform complexification of ceremonial norms. Adding complexity for its own sake would merely substitute one form of rigidity for another. The postures catalogued below are my artistic proposal. I break down each gesture component-wise, analyzing how wrist rotation, spine extension, and palm direction shape the flow of reverence through the body.
 
-What matters is whether these reverent gestures merit liturgical inclusion. These postures derive their significance entirely from collective implementation. This page does not advocate for individual expression, but rather proposes additions to Santo Daime's shared ceremonial vocabulary. I invite the community to evaluate and potentially adopt these new collective forms together.
+Do these reverent gestures merit liturgical inclusion? This page does not advocate for individual expression, but rather proposes additions to Santo Daime's shared ceremonial vocabulary. I invite the community to evaluate and potentially adopt these new collective forms together.
 
 ## Personal Guidelines
 
@@ -93,7 +93,7 @@ I present the optimal positions of each relevant joint.
 | extension | ![wrist extension](wrist-extension.webp) | ![yes](yes.webp) |
 | neutral | ![wrist neutral](wrist-neutral.webp) | ![no](no.webp) |
 | flexion | ![wrist flexion](wrist-flexion.webp) | ![no](no.webp) |
-1. Palm direction   
+1. Palm direction
 Energy is emitted perpendicular to the palm surface. Your palm can be
 aimed at the center of the salão, perpendicular to the center
 of the salão (e.g. ceiling, floor, or along the circumference),
@@ -214,13 +214,27 @@ In the concept image, there is a flower superimposed over my arm/hand.
 Moving the fingers is like wiggling the petals.
 
 Variation: By relaxing the humerus to a more neutral position, this gesture becomes a one-armed version of the [Añjali Mudrā](https://en.wikipedia.org/wiki/A%C3%B1jali_Mudr%C4%81).
-It would look super cool if the whole congregation could coordinate on this gesture.
+[It would look super cool if the whole congregation coordinated on this gesture.](https://unburdened.biz/book/)
 
 {{% hint info %}}
 Wide acceptance of the two-handed Añjali Mudrā is based on a misinterpretation.
 The two-handed version is not the gesture.
 Two people together assembling the Añjali Mudrā with one hand each is the gesture.
 {{% /hint %}}
+
+### Pose: Tripod
+
+In a sitting work with no wind, why not hold the hymn book with enhanced reverence? It only needs three points of contact. The book rests on the palm and is held up by the pointer and middle fingers. Both thumb and pinky are stretched away from the book.
+
+| View | Image |
+| --------- | ---- |
+| Front | ![front](book1.webp) |
+| Side | ![side](book2.webp) |
+| Back | ![back](book3.webp) |
+
+- Wrist supination & extension
+- Pinky extension
+- Palm facing ceiling
 
 ## Standing-only Pose Ensembles
 
