@@ -21,6 +21,8 @@ What was strikingly absent was psychological weight. Daime optimizes conditions 
 
 One minor annoyance: the metabolites leave a noticeable chemical taste on the breath during comedown.
 
+All is forgiven, more or less, because XÜM also supplies [4-HO-MiPT]({{< relref "4-ho-mipt" >}}), which actually delivered.
+
 ## Potential as an Active Placebo
 
 Blinding is a persistent problem in psychedelic research. Participants almost always know when they've received an active substance—the phenomenology is too distinctive—which undermines the double-blind and introduces expectancy bias.
